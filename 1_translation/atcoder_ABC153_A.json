@@ -1,0 +1,63 @@
+{
+  "sample_id": "atcoder_ABC153_A",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "h, a = map(int, input().split(\" \"))",
+      "sho = int(h / a)",
+      "am = int(h % a)",
+      "if am != 0:",
+      "    sho += 1",
+      "else:",
+      "    pass",
+      "print(sho)"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int h = scanner.nextInt();",
+      "    int a = scanner.nextInt();",
+      "    int sho = h / a;",
+      "    int am = h % a;",
+      "    if (am != 0) {",
+      "      sho++;",
+      "    }",
+      "    System.out.println(sho);",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "h, a = map(int, input().split(\" \"))",
+        "sho = int(h / a)",
+        "am = int(h % a)",
+        "if am != 0:",
+        "    sho += 1",
+        "else:",
+        "    pass",
+        "print(sho)```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 4.0960633754730225
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

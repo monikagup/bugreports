@@ -1,0 +1,67 @@
+{
+  "sample_id": "atcoder_ABC149_B",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "cookies = [int(x) for x in input().split()]",
+      "leftOver = cookies[0] - cookies[2]",
+      "takahashi = max(0, leftOver)",
+      "print(",
+      "    str(takahashi)",
+      "    + \" \"",
+      "    + (str(cookies[1]) if takahashi > 0 else str(max(0, cookies[1] - abs(leftOver))))",
+      ")"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int[] cookies = new int[3];",
+      "    for (int i = 0; i < 3; i++) {",
+      "      cookies[i] = scanner.nextInt();",
+      "    }",
+      "    int leftOver = cookies[0] - cookies[2];",
+      "    int takahashi = Math.max(0, leftOver);",
+      "    System.out.print(takahashi + \" \");",
+      "    if (takahashi > 0) {",
+      "      System.out.print(cookies[1]);",
+      "    } else {",
+      "      System.out.print(Math.max(0, cookies[1] - Math.abs(leftOver)));",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "cookies = [int(x) for x in input().split()]",
+        "leftOver = cookies[0] - cookies[2]",
+        "takahashi = max(0, leftOver)",
+        "print(",
+        "    str(takahashi)",
+        "    + \" \"",
+        "    + (str(cookies[1]) if takahashi > 0 else str(max(0, cookies[1] - abs(leftOver))))",
+        ")```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 2.2956440448760986
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

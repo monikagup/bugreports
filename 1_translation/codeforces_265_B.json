@@ -1,0 +1,71 @@
+{
+  "sample_id": "codeforces_265_B",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "n = int(input())",
+      "l = []",
+      "for i in range(n):",
+      "    l.append(int(input()))",
+      "ans = n - 1",
+      "last = 0",
+      "for i in l:",
+      "    ans += abs(last - i) + 1",
+      "    last = i",
+      "print(ans)"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int n = scanner.nextInt();",
+      "    int[] l = new int[n];",
+      "    for (int i = 0; i < n; i++) {",
+      "      l[i] = scanner.nextInt();",
+      "    }",
+      "    int ans = n - 1;",
+      "    int last = 0;",
+      "    for (int i : l) {",
+      "      ans += Math.abs(last - i) + 1;",
+      "      last = i;",
+      "    }",
+      "    System.out.println(ans);",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "n = int(input())",
+        "l = []",
+        "for i in range(n):",
+        "    l.append(int(input()))",
+        "ans = n - 1",
+        "last = 0",
+        "for i in l:",
+        "    ans += abs(last - i) + 1",
+        "    last = i",
+        "print(ans)```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 4.263116836547852
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

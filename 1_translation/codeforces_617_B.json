@@ -1,0 +1,70 @@
+{
+  "sample_id": "codeforces_617_B",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "from math import prod",
+      "",
+      "input()",
+      "a = input()",
+      "print(",
+      "    0",
+      "    if a.count(\"1\") == 0",
+      "    else prod([i.count(\"0\") + 1 for i in a.strip(\"0 \").split(\"1\")])",
+      ")"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    scanner.nextLine();",
+      "    String a = scanner.nextLine();",
+      "    if (a.chars().filter(ch -> ch == '1').count() == 0) {",
+      "      System.out.println(0);",
+      "    } else {",
+      "      String trimmed = a.replaceAll(\"^0+|0+$\", \"\");",
+      "      String[] parts = trimmed.split(\"1\");",
+      "      long product = 1;",
+      "      for (String part : parts) {",
+      "        product *= (part.length() + 1);",
+      "      }",
+      "      System.out.println(product);",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "from math import prod",
+        "",
+        "input()",
+        "a = input()",
+        "print(",
+        "    0",
+        "    if a.count(\"1\") == 0",
+        "    else prod([i.count(\"0\") + 1 for i in a.strip(\"0 \").split(\"1\")])",
+        ")```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 4.2497406005859375
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

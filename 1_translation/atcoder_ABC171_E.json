@@ -1,0 +1,62 @@
+{
+  "sample_id": "atcoder_ABC171_E",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "from functools import *",
+      "from operator import *",
+      "",
+      "N = int(input())",
+      "a = list(map(int, input().split()))",
+      "total = reduce(xor, a, 0)",
+      "print(\" \".join(list(map(lambda ai: str(ai ^ total), a))))"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.*;",
+      "import java.util.stream.*;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner sc = new Scanner(System.in);",
+      "    int N = sc.nextInt();",
+      "    int[] a = IntStream.range(0, N).map(i -> sc.nextInt()).toArray();",
+      "    int total = IntStream.of(a).reduce(0, (x, y) -> x ^ y);",
+      "    String result = IntStream.of(a)",
+      "                        .map(ai -> ai ^ total)",
+      "                        .mapToObj(String::valueOf)",
+      "                        .collect(Collectors.joining(\" \"));",
+      "    System.out.println(result);",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "from functools import *",
+        "from operator import *",
+        "",
+        "N = int(input())",
+        "a = list(map(int, input().split()))",
+        "total = reduce(xor, a, 0)",
+        "print(\" \".join(list(map(lambda ai: str(ai ^ total), a))))```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 4.903673887252808
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

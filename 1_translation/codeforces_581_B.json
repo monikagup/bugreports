@@ -1,0 +1,73 @@
+{
+  "sample_id": "codeforces_581_B",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "n = int(input())",
+      "arr = list(map(int, input().strip().split()))[:n]",
+      "ans = [0] * n",
+      "mx = arr[-1]",
+      "for i in range(n - 2, -1, -1):",
+      "    ans[i] = max(0, mx - arr[i] + 1)",
+      "    if arr[i] > mx:",
+      "        mx = arr[i]",
+      "print(*ans)"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int n = scanner.nextInt();",
+      "    int[] arr = new int[n];",
+      "    for (int i = 0; i < n; i++) {",
+      "      arr[i] = scanner.nextInt();",
+      "    }",
+      "    int[] ans = new int[n];",
+      "    int mx = arr[n - 1];",
+      "    for (int i = n - 2; i >= 0; i--) {",
+      "      ans[i] = Math.max(0, mx - arr[i] + 1);",
+      "      if (arr[i] > mx) {",
+      "        mx = arr[i];",
+      "      }",
+      "    }",
+      "    for (int i = 0; i < n; i++) {",
+      "      System.out.print(ans[i] + \" \");",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "n = int(input())",
+        "arr = list(map(int, input().strip().split()))[:n]",
+        "ans = [0] * n",
+        "mx = arr[-1]",
+        "for i in range(n - 2, -1, -1):",
+        "    ans[i] = max(0, mx - arr[i] + 1)",
+        "    if arr[i] > mx:",
+        "        mx = arr[i]",
+        "print(*ans)```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 4.703690052032471
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

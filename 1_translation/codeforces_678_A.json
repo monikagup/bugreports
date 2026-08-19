@@ -1,0 +1,46 @@
+{
+  "sample_id": "codeforces_678_A",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "vamshi, z = map(int, input().split())",
+      "print((vamshi // z + 1) * z)"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int vamshi = scanner.nextInt();",
+      "    int z = scanner.nextInt();",
+      "    System.out.println((vamshi / z + 1) * z);",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "vamshi, z = map(int, input().split())",
+        "print((vamshi // z + 1) * z)```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 1.8643152713775635
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

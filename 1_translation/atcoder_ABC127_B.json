@@ -1,0 +1,54 @@
+{
+  "sample_id": "atcoder_ABC127_B",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "r, D, x = map(int, input().split())",
+      "for i in range(2, 12):",
+      "    print(int((r ** (i - 1)) * (x + D / (1 - r)) - D / (1 - r)))"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int r = scanner.nextInt();",
+      "    int D = scanner.nextInt();",
+      "    int x = scanner.nextInt();",
+      "",
+      "    for (int i = 2; i <= 11; i++) {",
+      "      double result =",
+      "          Math.pow(r, i - 1) * (x + (double)D / (1 - r)) - (double)D / (1 - r);",
+      "      System.out.println((int)result);",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "r, D, x = map(int, input().split())",
+        "for i in range(2, 12):",
+        "    print(int((r ** (i - 1)) * (x + D / (1 - r)) - D / (1 - r)))```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 3.9776432514190674
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

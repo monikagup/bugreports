@@ -1,0 +1,62 @@
+{
+  "sample_id": "atcoder_ABC164_A",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "import sys",
+      "",
+      "",
+      "def main():",
+      "    S, W = map(int, input().split())",
+      "    print(\"unsafe\") if (S <= W) else print(\"safe\")",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "    main()"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int S = scanner.nextInt();",
+      "    int W = scanner.nextInt();",
+      "    System.out.println(S <= W ? \"unsafe\" : \"safe\");",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "import sys",
+        "",
+        "",
+        "def main():",
+        "    S, W = map(int, input().split())",
+        "    print(\"unsafe\") if (S <= W) else print(\"safe\")",
+        "",
+        "",
+        "if __name__ == \"__main__\":",
+        "    main()```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 2.796363592147827
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

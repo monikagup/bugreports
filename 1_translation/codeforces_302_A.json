@@ -1,0 +1,69 @@
+{
+  "sample_id": "codeforces_302_A",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "n, m = map(int, input().split())",
+      "sa = input().count(\"-\")",
+      "sa = min([n - sa, sa])",
+      "ss = []",
+      "for _ in range(m):",
+      "    a, b = map(int, input().split())",
+      "    b -= a",
+      "    ss.append((b % 2 and b <= sa << 1) and \"1\\n\" or \"0\\n\")",
+      "print(\"\".join(ss))"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner sc = new Scanner(System.in);",
+      "    int n = sc.nextInt();",
+      "    int m = sc.nextInt();",
+      "    String s = sc.next();",
+      "    int sa = s.length() - s.replace(\"-\", \"\").length();",
+      "    sa = Math.min(n - sa, sa);",
+      "    StringBuilder ss = new StringBuilder();",
+      "    for (int i = 0; i < m; i++) {",
+      "      int a = sc.nextInt();",
+      "      int b = sc.nextInt() - a;",
+      "      ss.append((b % 2 == 1 && b <= sa * 2) ? \"1\\n\" : \"0\\n\");",
+      "    }",
+      "    System.out.print(ss.toString());",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "n, m = map(int, input().split())",
+        "sa = input().count(\"-\")",
+        "sa = min([n - sa, sa])",
+        "ss = []",
+        "for _ in range(m):",
+        "    a, b = map(int, input().split())",
+        "    b -= a",
+        "    ss.append((b % 2 and b <= sa << 1) and \"1\\n\" or \"0\\n\")",
+        "print(\"\".join(ss))```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 4.999343156814575
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

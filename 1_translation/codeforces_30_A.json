@@ -1,0 +1,70 @@
+{
+  "sample_id": "codeforces_30_A",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "def task4(A, B, n):",
+      "    for X in range(-1000, 1001):",
+      "        if A * (X**n) == B:",
+      "            return X",
+      "    return \"No solution\"",
+      "",
+      "",
+      "[A, B, n] = input().split()",
+      "print(task4(int(A), int(B), int(n)))"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static String task4(int A, int B, int n) {",
+      "    for (int X = -1000; X <= 1000; X++) {",
+      "      if (A * Math.pow(X, n) == B) {",
+      "        return Integer.toString(X);",
+      "      }",
+      "    }",
+      "    return \"No solution\";",
+      "  }",
+      "",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int A = scanner.nextInt();",
+      "    int B = scanner.nextInt();",
+      "    int n = scanner.nextInt();",
+      "    System.out.println(task4(A, B, n));",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "def task4(A, B, n):",
+        "    for X in range(-1000, 1001):",
+        "        if A * (X**n) == B:",
+        "            return X",
+        "    return \"No solution\"",
+        "",
+        "",
+        "[A, B, n] = input().split()",
+        "print(task4(int(A), int(B), int(n)))```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 4.541997909545898
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

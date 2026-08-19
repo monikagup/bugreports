@@ -1,0 +1,60 @@
+{
+  "sample_id": "atcoder_ABC170_A",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "a = list(map(int, input().split()))",
+      "for e, i in enumerate(a):",
+      "    if i == 0:",
+      "        print(e + 1)",
+      "        break"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    String[] input = scanner.nextLine().split(\" \");",
+      "    int[] a = new int[input.length];",
+      "    for (int i = 0; i < input.length; i++) {",
+      "      a[i] = Integer.parseInt(input[i]);",
+      "    }",
+      "    for (int e = 0; e < a.length; e++) {",
+      "      if (a[e] == 0) {",
+      "        System.out.println(e + 1);",
+      "        break;",
+      "      }",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "a = list(map(int, input().split()))",
+        "for e, i in enumerate(a):",
+        "    if i == 0:",
+        "        print(e + 1)",
+        "        break```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 13.301489114761353
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

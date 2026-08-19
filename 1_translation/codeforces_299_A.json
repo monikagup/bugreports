@@ -1,0 +1,58 @@
+{
+  "sample_id": "codeforces_299_A",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "num_inp = lambda: int(input())",
+      "arr_inp = lambda: list(map(int, input().split()))",
+      "sp_inp = lambda: map(int, input().split())",
+      "a = sorted(map(int, [*open(0)][1].split()))",
+      "print([a[0], -1][any(x % a[0] for x in a)])"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.*;",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner sc = new Scanner(System.in);",
+      "    int n = sc.nextInt();",
+      "    int[] a = new int[n];",
+      "    for (int i = 0; i < n; i++)",
+      "      a[i] = sc.nextInt();",
+      "    Arrays.sort(a);",
+      "    boolean flag = false;",
+      "    for (int x : a)",
+      "      if (x % a[0] != 0)",
+      "        flag = true;",
+      "    System.out.println(flag ? -1 : a[0]);",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "num_inp = lambda: int(input())",
+        "arr_inp = lambda: list(map(int, input().split()))",
+        "sp_inp = lambda: map(int, input().split())",
+        "a = sorted(map(int, [*open(0)][1].split()))",
+        "print([a[0], -1][any(x % a[0] for x in a)])```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 4.186661243438721
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

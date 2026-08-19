@@ -1,0 +1,70 @@
+{
+  "sample_id": "atcoder_AGC025_A",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "n = input()",
+      "a = [\"10\", \"100\", \"1000\", \"10000\", \"100000\"]",
+      "new = sum(list(map(int, n)))",
+      "if n in a:",
+      "    print(10)",
+      "else:",
+      "    print(new)"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    String n = scanner.nextLine();",
+      "    String[] a = {\"10\", \"100\", \"1000\", \"10000\", \"100000\"};",
+      "    int sum = 0;",
+      "    for (int i = 0; i < n.length(); i++) {",
+      "      sum += Character.getNumericValue(n.charAt(i));",
+      "    }",
+      "    boolean found = false;",
+      "    for (String num : a) {",
+      "      if (n.equals(num)) {",
+      "        found = true;",
+      "        break;",
+      "      }",
+      "    }",
+      "    if (found) {",
+      "      System.out.println(10);",
+      "    } else {",
+      "      System.out.println(sum);",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "n = input()",
+        "a = [\"10\", \"100\", \"1000\", \"10000\", \"100000\"]",
+        "new = sum(list(map(int, n)))",
+        "if n in a:",
+        "    print(10)",
+        "else:",
+        "    print(new)```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 14.988484859466553
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

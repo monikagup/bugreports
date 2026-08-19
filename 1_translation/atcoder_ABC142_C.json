@@ -1,0 +1,70 @@
+{
+  "sample_id": "atcoder_ABC142_C",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "from operator import itemgetter",
+      "",
+      "N = int(input())",
+      "A = [(i + 1, int(x)) for i, x in enumerate(input().split())]",
+      "A_ = sorted(A, key=itemgetter(1))",
+      "A__ = [a[0] for a in A_]",
+      "for i in A__[:-1]:",
+      "    print(i, end=\" \")",
+      "print(A__[-1])"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.*;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner sc = new Scanner(System.in);",
+      "    int N = sc.nextInt();",
+      "    int[][] A = new int[N][2];",
+      "    for (int i = 0; i < N; i++) {",
+      "      A[i][0] = i + 1;",
+      "      A[i][1] = sc.nextInt();",
+      "    }",
+      "    Arrays.sort(A, (a, b) -> Integer.compare(a[1], b[1]));",
+      "    StringBuilder sb = new StringBuilder();",
+      "    for (int i = 0; i < N - 1; i++) {",
+      "      sb.append(A[i][0]).append(\" \");",
+      "    }",
+      "    sb.append(A[N - 1][0]);",
+      "    System.out.println(sb);",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "from operator import itemgetter",
+        "",
+        "N = int(input())",
+        "A = [(i + 1, int(x)) for i, x in enumerate(input().split())]",
+        "A_ = sorted(A, key=itemgetter(1))",
+        "A__ = [a[0] for a in A_]",
+        "for i in A__[:-1]:",
+        "    print(i, end=\" \")",
+        "print(A__[-1])```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 5.1459619998931885
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

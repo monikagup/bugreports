@@ -1,0 +1,65 @@
+{
+  "sample_id": "atcoder_ABC119_B",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "N = int(input())",
+      "x = [",
+      "    eval(input().replace(\"JPY\", \"* 1.0\").replace(\"BTC\", \"* 380000.0\")) for i in range(N)",
+      "]",
+      "print(sum(x))"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int N = scanner.nextInt();",
+      "    scanner.nextLine();",
+      "    double sum = 0;",
+      "    for (int i = 0; i < N; i++) {",
+      "      String input = scanner.nextLine();",
+      "      input = input.replace(\"JPY\", \"* 1.0\").replace(\"BTC\", \"* 380000.0\");",
+      "      sum += eval(input);",
+      "    }",
+      "    System.out.println(sum);",
+      "  }",
+      "",
+      "  private static double eval(String expression) {",
+      "    String[] parts = expression.split(\" \\\\* \");",
+      "    double value = Double.parseDouble(parts[0]);",
+      "    double multiplier = Double.parseDouble(parts[1]);",
+      "    return value * multiplier;",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "N = int(input())",
+        "x = [",
+        "    eval(input().replace(\"JPY\", \"* 1.0\").replace(\"BTC\", \"* 380000.0\")) for i in range(N)",
+        "]",
+        "print(sum(x))```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 4.777771234512329
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

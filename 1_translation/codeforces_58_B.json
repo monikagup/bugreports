@@ -1,0 +1,56 @@
+{
+  "sample_id": "codeforces_58_B",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "n = int(input())",
+      "for i in range(n, 0, -1):",
+      "    if n % i == 0:",
+      "        n = i",
+      "        print(i, end=\" \")"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int n = scanner.nextInt();",
+      "    for (int i = n; i > 0; i--) {",
+      "      if (n % i == 0) {",
+      "        n = i;",
+      "        System.out.print(i + \" \");",
+      "      }",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "n = int(input())",
+        "for i in range(n, 0, -1):",
+        "    if n % i == 0:",
+        "        n = i",
+        "        print(i, end=\" \")```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 2.9165050983428955
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

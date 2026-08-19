@@ -1,0 +1,69 @@
+{
+  "sample_id": "codeforces_306_A",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "n, m = map(int, input().split())",
+      "q = n // m",
+      "r = n % m",
+      "a = [q] * m",
+      "for i in range(r):",
+      "    a[i] += 1",
+      "for i in range(m):",
+      "    print(a[i], end=\" \")"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int n = scanner.nextInt();",
+      "    int m = scanner.nextInt();",
+      "    int q = n / m;",
+      "    int r = n % m;",
+      "    int[] a = new int[m];",
+      "    for (int i = 0; i < m; i++) {",
+      "      a[i] = q;",
+      "    }",
+      "    for (int i = 0; i < r; i++) {",
+      "      a[i] += 1;",
+      "    }",
+      "    for (int i = 0; i < m; i++) {",
+      "      System.out.print(a[i] + \" \");",
+      "    }",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "n, m = map(int, input().split())",
+        "q = n // m",
+        "r = n % m",
+        "a = [q] * m",
+        "for i in range(r):",
+        "    a[i] += 1",
+        "for i in range(m):",
+        "    print(a[i], end=\" \")```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 5.503588676452637
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}

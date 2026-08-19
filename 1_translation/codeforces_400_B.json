@@ -1,0 +1,63 @@
+{
+  "sample_id": "codeforces_400_B",
+  "step1_translation": {
+    "source_language": "python",
+    "target_language": "java",
+    "source_code": [
+      "n, m = map(int, input().split())",
+      "c = set(s.find(\"S\") - s.find(\"G\") for s in (input() for _ in range(n)))",
+      "print(-1 if any(a < 0 for a in c) else len(c))"
+    ],
+    "ground_truth_code": null,
+    "generated_code": [
+      "import java.util.*;",
+      "",
+      "public class Main {",
+      "  public static void main(String[] args) {",
+      "    Scanner scanner = new Scanner(System.in);",
+      "    int n = scanner.nextInt();",
+      "    int m = scanner.nextInt();",
+      "    scanner.nextLine();",
+      "    Set<Integer> c = new HashSet<>();",
+      "    for (int i = 0; i < n; i++) {",
+      "      String s = scanner.nextLine();",
+      "      int posS = s.indexOf('S');",
+      "      int posG = s.indexOf('G');",
+      "      c.add(posS - posG);",
+      "    }",
+      "    boolean negative = false;",
+      "    for (int a : c) {",
+      "      if (a < 0) {",
+      "        negative = true;",
+      "        break;",
+      "      }",
+      "    }",
+      "    System.out.println(negative ? -1 : c.size());",
+      "  }",
+      "}"
+    ],
+    "model_name": "deepseek/deepseek-chat-v3.1",
+    "temperature": 0.0,
+    "max_tokens": 10000,
+    "prompt_data": {
+      "prompt_name": "vanilla_prompt",
+      "full_text": [
+        "You are an expert code translator. Your task is to translate the following python code into java.",
+        "    While translating, do not add anything extra, just ouput the translated code only.",
+        "",
+        "### Python Code:",
+        "```python",
+        "n, m = map(int, input().split())",
+        "c = set(s.find(\"S\") - s.find(\"G\") for s in (input() for _ in range(n)))",
+        "print(-1 if any(a < 0 for a in c) else len(c))```",
+        "",
+        "### Java Code:"
+      ]
+    },
+    "execution_time_seconds": 4.372910022735596
+  },
+  "step2_execution": null,
+  "step3_correction": null,
+  "step4_code_mapping": null,
+  "step6_final_correction": null
+}
